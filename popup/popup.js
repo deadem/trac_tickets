@@ -1,4 +1,6 @@
 import { verificationTicketsList } from './verification-tickets-list.js';
+import { TRAC_BASE_URL } from '../trac-api/utils/constants.js';
+import { verifyTicketQuery } from '../trac-api/utils/verify-ticket-query.js';
 
 let listLoading = false;
 let sortOrder = 'desc';
@@ -135,16 +137,7 @@ function render(data) {
   user.textContent = data.username;
   user.classList.remove('popup__user--hidden');
   meta.textContent = 'Обновлено ' + formatTime(data.lastUpdated);
-  openQuery.href = 'https://trac.consultant.ru/query?' + [
-    'status=' + encodeURIComponent('для проверки'),
-    'custom_field_order2=~' + encodeURIComponent(data.username),
-    'or',
-    'custom_field_order2=',
-    'reporter=~' + encodeURIComponent(data.username),
-    'status=' + encodeURIComponent('для проверки'),
-    'CP_vrfstatus=',
-    'CP_vrfstatus_not='
-  ].join('&');
+  openQuery.href = TRAC_BASE_URL + '/query?' + verifyTicketQuery(data.username);
   openQuery.classList.remove('popup__button--hidden');
 
   const pageTickets = tickets.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
