@@ -377,7 +377,7 @@ body.popup {
 .popup__ticket {
   display: block;
   position: relative;
-  padding: 10px 12px;
+  padding: 6px 12px 8px;
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
@@ -388,20 +388,39 @@ body.popup {
   background: var(--trac-cream);
 }
 
-.popup__ticket--new::after {
-  content: 'new';
-  position: absolute;
-  top: 6px;
-  right: 6px;
+.popup__ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popup__ticket-badge {
+  position: relative;
+  right: -6px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #e1f7e1;
-  color: #2e7d32;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
+  color: #5a5b53;
+}
+
+.popup__ticket-badge--new {
+  background: #e1f7e1;
+  color: #2e7d32;
   text-transform: uppercase;
   animation: popup__ticket-new 0.4s ease-out 0.2s backwards;
+}
+
+.popup__ticket-badge--days-medium {
+  color: #b26a00;
+  background: #fff3e0;
+}
+
+.popup__ticket-badge--days-long {
+  color: #b42318;
+  background: #fdecea;
 }
 
 @keyframes popup__ticket-new {
@@ -416,7 +435,7 @@ body.popup {
   }
 }
 
-.popup__ticket--new-hide::after {
+.popup__ticket-badge--hide {
   animation: popup__ticket-new-hide 0.3s ease-in forwards;
 }
 
@@ -433,15 +452,15 @@ body.popup {
 }
 
 .popup__ticket + .popup__ticket {
-  margin-top: 3px;
+  margin-top: 5px;
 }
 
 .popup__ticket + .popup__ticket::before {
   content: '';
   position: absolute;
-  top: -2px;
-  left: 0;
-  right: 0;
+  top: -3px;
+  left: 8px;
+  right: 8px;
   height: 1px;
   background: #f0eee8;
 }
@@ -451,7 +470,6 @@ body.popup {
   color: var(--trac-red);
   font-weight: 700;
   font-size: 14px;
-  margin-bottom: 3px;
 }
 
 .popup__ticket-summary {

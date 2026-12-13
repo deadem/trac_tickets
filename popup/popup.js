@@ -1,3 +1,5 @@
+import { verificationTicketsList } from './verification-tickets-list.js';
+
 let listLoading = false;
 let sortOrder = 'desc';
 let lastData;
@@ -113,7 +115,6 @@ function render(data) {
 
   const meta = document.getElementById('meta');
   const user = document.getElementById('user');
-  const list = document.getElementById('tickets');
   const listWrap = document.getElementById('list-wrap');
   const empty = document.getElementById('empty');
   const openQuery = document.getElementById('open-query');
@@ -146,68 +147,11 @@ function render(data) {
   ].join('&');
   openQuery.classList.remove('popup__button--hidden');
 
-  list.innerHTML = '';
-
   const pageTickets = tickets.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  pageTickets.forEach(function (ticket) {
-    const item = document.createElement('a');
-    item.className = 'popup__ticket';
-    if (ticket.new) {
-      item.classList.add('popup__ticket--new');
-
-      let hoverTimer = null;
-      item.addEventListener('mouseenter', function () {
-        hoverTimer = setTimeout(function () {
-          hoverTimer = null;
-          item.classList.add('popup__ticket--new-hide');
-          setTimeout(() => {
-            ticket.new = false;
-            chrome.storage.local.set({ tickets: lastData.tickets });
-            item.classList.remove('popup__ticket--new', 'popup__ticket--new-hide');
-          }, 300);
-        }, 400);
-      });
-      item.addEventListener('mouseleave', function () {
-        if (hoverTimer) {
-          clearTimeout(hoverTimer);
-          hoverTimer = null;
-        }
-      });
-    }
-    item.href = ticket.url;
-    item.target = '_blank';
-    item.rel = 'noopener';
-
-    const id = document.createElement('span');
-    id.className = 'popup__ticket-id';
-    id.textContent = '#' + ticket.id;
-
-    const summary = document.createElement('span');
-    summary.className = 'popup__ticket-summary';
-    summary.textContent = ticket.summary;
-
-    // Клик левой кнопкой мышки с `ctrl` или `cmd`.
-    item.addEventListener('click', function (event) {
-      if (!event.ctrlKey && !event.metaKey) {
-        return;
-      }
-      event.preventDefault();
-      chrome.tabs.create({ url: ticket.url, active: false });
-    });
-
-    // Клик средней кнопкой мышки.
-    item.addEventListener('auxclick', function (event) {
-      if (event.button != 1) {
-        return;
-      }
-      event.preventDefault();
-      chrome.tabs.create({ url: ticket.url, active: false });
-    });
-
-    item.appendChild(id);
-    item.appendChild(summary);
-    list.appendChild(item);
+  verificationTicketsList(pageTickets, () => {
+    chrome.storage.local.set({ tickets: lastData.tickets });
+    render(lastData);
   });
 
   setTitle(tickets.length);
